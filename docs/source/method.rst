@@ -156,12 +156,7 @@ Very long tails dominate: in 7R5K the long-tail stage took 2.8 of the 3.6 hours.
 
 ----
 
-Limits
-------
+Limitations
+-----------
 
-- Protein only. DNA and RNA are kept as they are; their missing nucleotides
-  are reported, not built.
-- Residues without a template are a clash-free random conformation, not a
-  prediction.
-- Template domains are placed without overlaps, but where they sit relative
-  to each other is not predicted.
+See :ref:`limitations` in the quickstart.

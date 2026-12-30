@@ -74,7 +74,19 @@ How the fibril is set up, all of it written to `<out>_fibril.json`:
 - **Sequence** is the one of the entry. Many entries list only the resolved core; give `--uniprot` or `--sequence` for the full protein. Residues the deposit has differently (mutations) are kept.
 - **Check**: the finished model is compared with the core (core RMSD, twist, rise, protofilament spacing, chain breaks) and problems are reported.
 
-It handles one or more protofilaments, each a stack of one chain per layer, of the same or of different proteins. A single-layer entry without helical parameters needs `--twist` and `--rise`. Not handled: fibrils whose repeat along the axis is more than one chain per protofilament.
+It handles one or more protofilaments, of the same or of different proteins.
+
+Limitations:
+
+- **One chain per layer.** Each protofilament must be a stack of one chain per layer. A repeat along the axis of more than one chain per protofilament is not handled.
+- **Ideal helix.** Every layer is an exact copy of one deposited layer, so the fibril is straight and uniform: no variation between layers, no bending, and the two ends are like the middle.
+- **Single-layer entries.** An entry with one layer and no helical parameters needs `--twist` and `--rise`.
+- **Core-only entries.** Many entries list only the resolved core as their sequence; the full protein then has to be given with `--uniprot` or `--sequence`.
+- **NMR models.** Entries whose layers are not related by an exact screw are built with a warning; check the report.
+- **Protein only.** Ligands, cofactors, lipids, nucleic acids and other non-protein parts of the deposit are left out, and chains shorter than `--min-core` residues too. Modified residues are built as the unmodified ones.
+- **The coat is not a prediction.** It is a clash-free random conformation, and the same holds for internal loops.
+- **Internet.** The map box centre (EMDB) and `--uniprot` need a connection; use `--offline` with `--sequence` and, if needed, `--axis-xy` on a node without one.
+- **Testing.** The set-up of twist, rise and axis was checked on 77 alpha-synuclein fibrils and on a few tau and amyloid-beta entries. Other proteins should be checked with the report.
 
 ## Your own structure
 

@@ -235,3 +235,36 @@ which go through the standard logger ``mrbuilder``.
    :func:`~mrbuilder.api.build` under ``if __name__ == "__main__":``.
 
 See :doc:`api` for the full interface.
+
+----
+
+.. _limitations:
+
+Limitations
+-----------
+
+- **Protein only.** DNA and RNA are kept as deposited; their missing
+  nucleotides are reported, not built.
+- **Coil is not a prediction.** Residues without a template are one
+  clash-free random conformation. For a disordered region this is a starting
+  point for a simulation, not its structure.
+- **Deposited atoms are not moved.** Errors of the deposited structure stay.
+  Only the residues next to a gap may bend slightly (``--hinge``), and
+  ``--relax`` moves atoms that are in a close contact.
+- **Contacts can remain without relaxation.** In crowded places a few
+  segments keep an overlap; the log lists them, and ``--relax`` removes them.
+- **Relaxation works on heavy atoms.** Hydrogens are removed, and two runs
+  differ in the last digits.
+- **One template per chain.** A fusion of two proteins needs a model of the
+  whole chain, and the AlphaFold DB has no single model for some very long
+  proteins.
+- **Domain positions are not predicted.** Template domains are placed without
+  overlaps, but where they sit relative to each other and to the rest of the
+  structure is one of many possibilities.
+- **PDB format.** Chain IDs have one character, so chains of a large assembly
+  share IDs in the ``.pdb`` file; use the ``_unique_ids.cif`` file to tell
+  them apart.
+- **Very long tails are slow.** Tails of thousands of residues dominate the
+  run time (see :doc:`method`).
+
+The limitations of ``buildfibril`` are listed in :doc:`fibril`.

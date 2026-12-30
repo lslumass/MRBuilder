@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mrbuilder"
+dynamic = ["version"]
+authors = [{name = "Shanlong Li"}]
+description = "Build missing loops, tails and domains in protein structures, from single chains to very large assemblies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["protein structure", "missing residues", "loop modeling", "AlphaFold", "PDB"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Intended Audience :: Science/Research",
+]
+dependencies = ["numpy", "scipy", "biopython", "gemmi", "openmm", "pdbfixer"]
+
+[project.urls]
+Homepage = "https://github.com/lslumass/MRBuilder"
+
+[project.scripts]
+mrbuilder = "mrbuilder.cli:main"
+buildfibril = "mrbuilder.cli:fibril_main"
+
+[tool.setuptools]
+packages = ["mrbuilder"]
+
+[tool.setuptools.dynamic]
+version = {attr = "mrbuilder.__version__"}

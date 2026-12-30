@@ -2,6 +2,8 @@
 
 **M**issing **R**esidue **Builder**: build missing loops, tails and domains in protein structures, from single chains to very large assemblies.
 
+For installation, usage and the API, see the [docs](https://mrbuilder.readthedocs.io).
+
 - Loops, N- and C-terminal tails of any length, built around everything already in the structure
 - Optional templates (AlphaFold DB, ColabFold, AlphaFold 3) for folded domains: copied where a domain is partly resolved, placed as rigid bodies on flexible linkers where it is not
 - Biological assemblies straight from a PDB ID, or your own PDB file and alignment
@@ -116,17 +118,6 @@ C       models/complex_model.cif#B
 - One template per chain, so fusions of two proteins need a model of the whole chain.
 - The AlphaFold DB has no single model for some very long proteins; supply your own.
 - Template domains are placed without clashes, but where they sit relative to each other is not predicted.
-
-## Documentation
-
-The full documentation (quickstart, templates, fibrils, method, all options and the API) is in `docs/`. To build it:
-
-```bash
-pip install -r docs/requirements.txt
-make -C docs html
-```
-
-Then open `docs/build/html/index.html`.
 
 ## Tests
 
